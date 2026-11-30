@@ -7,7 +7,9 @@ Register of all tests, grouped by kind and sorted by the [FEATURES.md](FEATURES.
 - **F1** `tests/config-contract.sh` › python3, pip — the interpreter and installer are present and executable.
 - **F1** `tests/config-contract.sh` › unprivileged_build_user — the default user is not root.
 - **F1** `tests/config-contract.sh` › app_workdir_writable — `/app` exists, is the working directory and is writable by the build user (regression: recreating the inherited `/app` aborted the build with "File exists").
+- **F1** `tests/build-contract.sh` › readme_pip_example_runs_on_runtime_base — the first README example: a child image installs `six` from `requirements.txt` with pip, and its final stage on `mwaeckerlin/python` copies `/app` and `~/.local/lib` and imports the package (regression: pip refused the install because Alpine marks its Python as externally managed).
 - **F2** `tests/config-contract.sh` › add_modules_helper — `sh -c "$ADD_MODULES"` really populates `/tmp/root`.
+- **F2** `tests/build-contract.sh` › readme_modules_example_runs_on_runtime_base — the second README example: a child image installs the Alpine package `py3-yaml` as root, collects it with `$ADD_MODULES`, installs `six` with pip, and its final stage on `mwaeckerlin/python` imports both and parses YAML with the native library.
 
 ## Workflow contract
 

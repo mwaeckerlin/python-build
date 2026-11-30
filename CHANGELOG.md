@@ -1,5 +1,9 @@
 # Changelog
 
+- 2026-11-30 **1.0.3**
+    - The architecture of the image is documented, with diagrams
+    - `pip install` works again in the build stage: Alpine marks its Python as externally managed, and pip refused every install of the README examples; the image now allows the user installation, and a test builds and runs both README examples on `mwaeckerlin/python`
+
 - 2026-09-26 **1.0.2**
     - The image is published for amd64 and arm64 under one tag, built and published automatically on every change and every week
 
