@@ -1,3 +1,6 @@
+- 2026-12-01 **1.0.5**
+    - A push cancels the running pipeline of an earlier commit of the same branch
+
 - 2026-12-01 **1.0.4**
     - Documentation separates pip and Alpine dependencies and explains how the installed modules reach the production runtime
 
