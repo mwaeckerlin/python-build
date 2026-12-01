@@ -1,4 +1,5 @@
-# Changelog
+- 2026-12-01 **1.0.4**
+    - Documentation separates pip and Alpine dependencies and explains how the installed modules reach the production runtime
 
 - 2026-11-30 **1.0.3**
     - The architecture of the image is documented, with diagrams

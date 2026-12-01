@@ -7,7 +7,7 @@
 
 ### 1.1 Requirements Overview
 
-The author of a Python application starts his build stage with `FROM mwaeckerlin/python-build`, adds `requirements.txt` and runs `pip install -r requirements.txt`, which installs into `~/.local/lib` of the build user. Where he needs a package of the [base distribution](#base-distribution), he installs it as root and runs `sh -c "$ADD_MODULES"`, which collects the Python runtime with the native libraries into `/tmp/root`. His final stage is `mwaeckerlin/python`, which takes `/tmp/root`, `/app` and `~/.local/lib`. The image is build-only and is published for amd64 and arm64 on the [image registry](#image-registry). The features are listed in [FEATURES.md](FEATURES.md).
+A Python image author starts a build stage with `FROM mwaeckerlin/python-build`, copies `requirements.txt` and installs its dependencies with pip into the build user's `~/.local/lib`. Additional packages from the [base distribution](#base-distribution) are installed as root. `sh -c "$ADD_MODULES"` then collects the Python runtime and native libraries into `/tmp/root`. The final stage on `mwaeckerlin/python` receives the application and installed dependencies. This build-only image is published for amd64 and arm64 on the [image registry](#image-registry). [FEATURES.md](FEATURES.md) lists the supported behaviour.
 
 ### 1.2 Quality Goals
 
@@ -35,7 +35,7 @@ The author of a Python application starts his build stage with `FROM mwaeckerlin
 
 ### 3.1 Business Context
 
-Build stages of application images name this image in `FROM`; the image knows nothing of them.
+Application images select this build environment with `FROM`. Their sources and dependency manifests remain in their own repositories.
 
 ### 3.2 Technical Context
 
