@@ -52,4 +52,4 @@ npm run build
 npm test
 ```
 
-`npm test` checks the documentation, interpreter, installer, build user, writable `/app` and packaging helper. Its build contract builds both examples and runs them on `mwaeckerlin/python`. [FEATURES.md](FEATURES.md) lists the supported behaviour, [TESTS.md](TESTS.md) maps it to tests, and [ARCHITECTURE.md](ARCHITECTURE.md) describes the build stages.
+`npm test` does not build the image itself; it tests the image of the last `npm run build`. It checks the documentation, the pipeline contract, the interpreter, installer, build user, writable `/app` and packaging helper. Its build contract builds both examples and runs them on `mwaeckerlin/python`. [FEATURES.md](FEATURES.md) lists the supported behaviour, [TESTS.md](TESTS.md) maps it to tests, and [ARCHITECTURE.md](ARCHITECTURE.md) describes the build stages.

@@ -1,13 +1,14 @@
 {
   "name": "@mwaeckerlin/python-build",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "scripts": {
     "build": "docker compose build",
     "build:doc": "plantuml -tsvg ARCHITECTURE.md",
-    "test": "npm run test:docs && npm run test:contract && npm run test:build",
+    "test": "npm run test:docs && npm run test:pipeline && npm run test:contract && npm run test:build",
     "test:docs": "bash tests/docs-contract.sh",
-    "test:contract": "npm run build && bash tests/config-contract.sh mwaeckerlin/python-build",
-    "test:build": "npm run build && bash tests/build-contract.sh mwaeckerlin/python-build",
+    "test:pipeline": "bash tests/pipeline-contract.sh",
+    "test:contract": "bash tests/config-contract.sh mwaeckerlin/python-build",
+    "test:build": "bash tests/build-contract.sh mwaeckerlin/python-build",
     "deploy": "docker compose push"
   }
 }
